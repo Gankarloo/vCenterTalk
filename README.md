@@ -86,6 +86,44 @@ Run all tests:
 go test ./...
 ```
 
+## Automated Updates and Releases
+
+### Dependabot
+
+Dependabot is configured to check for updates weekly for:
+
+- Go modules (`go.mod` / `go.sum`)
+- GitHub Actions workflow dependencies
+
+Configuration is in [.github/dependabot.yml](.github/dependabot.yml).
+
+### Release Triggers
+
+Releases are handled by GitHub Actions in [.github/workflows/release.yml](.github/workflows/release.yml).
+
+1. Tag-triggered release:
+
+```bash
+git tag v1.2.3
+git push origin v1.2.3
+```
+
+2. Manual release:
+
+- Go to Actions > Release > Run workflow
+- Provide a `version` value like `v1.2.3` (or prerelease like `v1.2.3-rc.1`)
+- The workflow creates and pushes the tag, then publishes the release
+
+Release notes are generated automatically by GitHub.
+
+### Release Artifacts
+
+Each release uploads:
+
+- `vCenterTalk-<version>-linux-amd64.tar.gz` (contains `vTalk`)
+- `vCenterTalk-<version>-windows-amd64.zip` (contains `vTalk.exe`)
+- `vCenterTalk-<version>-checksums.txt` (SHA-256 checksums)
+
 ## Security Notes
 
 - Do not commit real credentials. Use [.env.example](.env.example) as a template only.
