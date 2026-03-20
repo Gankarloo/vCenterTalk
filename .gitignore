@@ -1,0 +1,50 @@
+# Binaries
+vTalk
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary
+*.test
+
+# Output of go coverage
+*.out
+
+# Go workspace
+go.work
+go.work.sum
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# env files
+.env
+.envrc
+.env.*
+!.env.example
+
+# Coverage and profiling
+coverage.out
+*.coverprofile
+*.prof
+
+# Build output directories
+dist/
+build/
+
+# Logs and temp files
+*.log
+*.tmp
+*~
+
+# plans
+plans/*
